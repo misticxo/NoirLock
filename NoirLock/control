@@ -1,0 +1,9 @@
+Package: com.noir.noirlock
+Name: NoirLock
+Version: 0.0.1
+Architecture: iphoneos-arm
+Description: Lock Screen music player restyle (starter version)
+Maintainer: NoirLock
+Author: NoirLock
+Section: Tweaks
+Depends: mobilesubstrate
