@@ -1,0 +1,32 @@
+name: Build tweak
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install tools
+        run: brew install ldid dpkg make
+
+      - name: Install Theos
+        run: |
+          git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
+          curl -sL https://github.com/theos/sdks/archive/master.zip -o sdks.zip
+          unzip -q sdks.zip
+          mv sdks-master/*.sdk "$HOME/theos/sdks/"
+
+      - name: Build package
+        run: |
+          export THEOS="$HOME/theos"
+          gmake package FINALPACKAGE=1
+
+      - name: Save the .deb
+        uses: actions/upload-artifact@v4
+        with:
+          name: NoirLock-deb
+          path: packages/*.deb
